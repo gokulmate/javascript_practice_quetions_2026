@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <script>
+  //  1. Reverse a String
+function reverseString(str) {
+  return str.split('').reverse().join('');
+}
+
+console.log(reverseString("hello"));
+
+//2. Check Palindrome
+function isPalindrome(str) {
+  let reversed = str.split('').reverse().join('');
+  return str === reversed;
+}
+
+console.log(isPalindrome("madam"));
+
+//3. Find Largest Number in Array
+function largest(arr) {
+  return Math.max(...arr);
+}
+
+console.log(largest([2, 9, 4, 7]));
+
+//## 4. Remove Duplicates from Array
+
+js
+function removeDuplicates(arr) {
+  return [...new Set(arr)];
+}
+
+console.log(removeDuplicates([1,2,2,3,4,4]));
+
+//# 5. Count Character Frequency
+
+js
+function charCount(str) {
+  let obj = {};
+
+  for (let char of str) {
+    obj[char] = (obj[char] || 0) + 1;
+  }
+
+  return obj;
+}
+
+console.log(charCount("javascript"));
+
+
+//## 6. FizzBuzz
+
+js
+for (let i = 1; i <= 100; i++) {
+  if (i % 15 === 0) console.log("FizzBuzz");
+  else if (i % 3 === 0) console.log("Fizz");
+  else if (i % 5 === 0) console.log("Buzz");
+  else console.log(i);
+}
+
+
+//# Intermediate Level
+
+//## 7. Find Missing Number
+
+js
+function missingNumber(arr, n) {
+  let expected = (n * (n + 1)) / 2;
+  let actual = arr.reduce((a, b) => a + b, 0);
+
+  return expected - actual;
+}
+
+console.log(missingNumber([1,2,3,5], 5));
+
+
+
+
+//## 8. Check Anagram
+
+js
+function isAnagram(str1, str2) {
+  let s1 = str1.split('').sort().join('');
+  let s2 = str2.split('').sort().join('');
+
+  return s1 === s2;
+}
+
+console.log(isAnagram("listen", "silent"));
+
+
+//## 9. Flatten Nested Array
+
+js
+function flatten(arr) {
+  return arr.flat(Infinity);
+}
+
+console.log(flatten([1,[2,[3,4]],5]));
+
+
+//*Follow-up:*
+//Implement without .flat().
+
+
+//## 10. Debounce Function
+
+js
+function debounce(fn, delay) {
+  let timer;
+
+  return function (...args) {
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      fn.apply(this, args);
+    }, delay);
+  };
+}
+
+
+//Very common in frontend interviews.
+
+
+
+//## 11. Throttle Function
+
+js
+function throttle(fn, limit) {
+  let flag = true;
+
+  return function (...args) {
+    if (flag) {
+      fn.apply(this, args);
+      flag = false;
+
+      setTimeout(() => {
+        flag = true;
+      }, limit);
+    }
+  };
+}
+
+
+//## 12. Implement map()
+
+js
+Array.prototype.myMap = function(callback) {
+  let result = [];
+
+  for (let i = 0; i < this.length; i++) {
+    result.push(callback(this[i], i, this));
+  }
+
+  return result;
+};
+
+console.log([1,2,3].myMap(x => x * 2));
+
+//## 13. Implement reduce()
+
+js
+Array.prototype.myReduce = function(callback, initial) {
+  let acc = initial;
+
+  for (let i = 0; i < this.length; i++) {
+    acc = acc !== undefined
+      ? callback(acc, this[i], i, this)
+      : this[i];
+  }
+
+  return acc;
+};
+
+console.log([1,2,3,4].myReduce((a,b)=>a+b,0));
+
+
+//# Advanced Interview Questions
+
+//## 14. Deep Clone Object
+
+js
+function deepClone(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+
+
+//## 15. Promise Polyfill
+
+js
+let promise = new Promise((resolve, reject) => {
+  let success = true;
+
+  if (success) resolve("Success");
+  else reject("Failed");
+});
+
+promise
+  .then(res => console.log(res))
+  .catch(err => console.log(err));
+
+
+
+
+//## 16. Async/Await Example
+
+js
+async function fetchData() {
+  try {
+    let res = await fetch('https://jsonplaceholder.typicode.com/todos/1');
+    let data = await res.json();
+
+    console.log(data);
+  } catch (err) {
+    console.log(err);
+  }
+}
+
+fetchData();
+
+
+//## 17. Event Loop Question
+
+js
+console.log(1);
+
+setTimeout(() => console.log(2), 0);
+
+Promise.resolve().then(() => console.log(3));
+
+console.log(4);
+
+
+//### Output?
+
+txt
+1
+4
+3
+2
+
+
+//## 18. Closures
+
+js
+function outer() {
+  let count = 0;
+
+  return function inner() {
+    count++;
+    return count;
+  };
+}
+
+const counter = outer();
+
+console.log(counter());
+console.log(counter());
+
+//## 19. Currying
+
+js
+function add(a) {
+  return function(b) {
+    return function(c) {
+      return a + b + c;
+    };
+  };
+}
+
+console.log(add(1)(2)(3));
+
+
+//## 20. LRU Cache (Frequently Asked in Product Companies)
+
+js
+class LRUCache {
+  constructor(limit) {
+    this.limit = limit;
+    this.cache = new Map();
+  }
+
+  get(key) {
+    if (!this.cache.has(key)) return -1;
+
+    const value = this.cache.get(key);
+
+    this.cache.delete(key);
+    this.cache.set(key, value);
+
+    return value;
+  }
+
+  put(key, value) {
+    if (this.cache.has(key)) {
+      this.cache.delete(key);
+    }
+
+    this.cache.set(key, value);
+
+    if (this.cache.size > this.limit) {
+      const firstKey = this.cache.keys().next().value;
+      this.cache.delete(firstKey);
+    }
+  }
+}
+
+
+
+  </script>
+</body>
+</html>
